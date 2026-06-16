@@ -2,10 +2,10 @@
   <title>zeyaroo</title>
   <style>
     .frame      { fill: #F7F5F0; stroke: #1C1C1A; }
-    .frame-gold { fill: #C5A059; stroke: #1C1C1A; }
+    .frame-gold { fill: #0071E3; stroke: #1C1C1A; }
     @media (prefers-color-scheme: dark) {
       .frame      { fill: #1C1C1A; stroke: #F7F5F0; }
-      .frame-gold { fill: #C5A059; stroke: #C5A059; }
+      .frame-gold { fill: #0A84FF; stroke: #0A84FF; }
     }
   </style>
   <g stroke-width="3.2" stroke-linejoin="round">
