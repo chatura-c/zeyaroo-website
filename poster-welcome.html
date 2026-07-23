@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zeyaroo — Welcome Poster (Facebook Ad)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ground:  #F4F2EC;   /* warm welcoming light */
+      --card:    #FFFFFF;
+      --border:  #E7E2D8;
+      --ink:     #1D1D1F;
+      --muted:   #6E6E73;
+      --faint:   #A5A29B;
+      --blue:    #0071E3;   /* live brand accent */
+      --blue-dk: #0066CC;
+      --blue-wash:#EAF3FE;
+    }
+
+    /* ── PAGE CHROME (hidden in export) ─────────────────── */
+    body {
+      background: #E9E5DC;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      padding: 48px 32px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+
+    #chrome { width: 100%; max-width: 640px; }
+
+    .page-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 24px; margin-bottom: 8px;
+    }
+    .page-header h1 {
+      font-family: 'Familjen Grotesk', sans-serif;
+      font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; color: var(--ink);
+    }
+    .page-header p { font-size: 0.82rem; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+    .actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .btn {
+      padding: 0.55rem 1.1rem; font-family: 'Inter', sans-serif; font-size: 0.8rem;
+      font-weight: 500; letter-spacing: 0.02em; cursor: pointer; border: none;
+      border-radius: 8px; transition: background 0.15s; white-space: nowrap;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-dk); }
+    .btn-ghost { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: #faf9f6; }
+    .page-hint { font-size: 0.75rem; color: #9a968d; margin-top: 12px; }
+
+    /* ── POSTER WRAP ────────────────────────────────────── */
+    .poster-wrap {
+      width: 540px; height: 540px; overflow: hidden; flex-shrink: 0;
+      border-radius: 4px; box-shadow: 0 24px 80px rgba(60,50,30,0.22);
+    }
+
+    /* ── POSTER 1080×1080, previewed at 50% ─────────────── */
+    .poster {
+      width: 1080px; height: 1080px; transform: scale(0.5); transform-origin: top left;
+      background: var(--ground); position: relative; overflow: hidden;
+      font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+    }
+
+    /* Soft warm light from top-left + cool blue glow bottom-right */
+    .poster-glow {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(680px 520px at 12% 6%,  rgba(255,255,255,0.9), transparent 60%),
+        radial-gradient(720px 680px at 108% 112%, rgba(0,113,227,0.10), transparent 62%);
+    }
+    /* Faint dot grid for texture */
+    .poster-dots {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(29,29,31,0.05) 1.4px, transparent 1.4px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(ellipse 95% 85% at 50% 45%, black 20%, transparent 80%);
+    }
+
+    .poster-inner {
+      position: relative; height: 100%;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 88px 92px;
+    }
+
+    /* ── Header ── */
+    .poster-header { display: flex; align-items: center; justify-content: space-between; }
+    .poster-logo { height: 50px; display: block; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 13px 24px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--border);
+      font-size: 19px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink);
+    }
+    .pill .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue);
+      box-shadow: 0 0 0 5px rgba(0,113,227,0.16); flex-shrink: 0; }
+
+    /* ── Photo-card motif (echoes the mark) ── */
+    .cards { display: flex; gap: 26px; margin-bottom: 6px; }
+    .pcard {
+      width: 168px; height: 210px; border-radius: 16px; background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 40px rgba(60,50,30,0.10);
+      overflow: hidden; position: relative;
+    }
+    .pcard i {
+      position: absolute; inset: 0; display: block;
+    }
+    .pcard.a i { background: linear-gradient(150deg, #cfe4fb, #7fb2ec); }
+    .pcard.b i { background: linear-gradient(150deg, #e7e2d6, #c9c2b2); }
+    .pcard.c i { background: linear-gradient(150deg, #d8ecff, #9ccbf5); }
+    .pcard::after {
+      content: ''; position: absolute; left: 14px; right: 14px; bottom: 14px; height: 8px;
+      border-radius: 4px; background: rgba(255,255,255,0.85);
+    }
+    .cards .rot-1 { transform: rotate(-5deg) translateY(6px); }
+    .cards .rot-2 { transform: rotate(3deg); }
+    .cards .rot-3 { transform: rotate(-2deg) translateY(4px); }
+
+    /* ── Body ── */
+    .poster-body { margin-top: 4px; }
+    .eyebrow {
+      font-size: 21px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 26px;
+    }
+    .headline {
+      font-family: 'Familjen Grotesk', sans-serif;
+      font-size: 98px; font-weight: 700; line-height: 0.98; letter-spacing: -0.045em;
+      color: var(--ink); text-wrap: balance; margin-bottom: 34px;
+    }
+    .headline span { color: var(--blue); }
+    .sub {
+      font-size: 27px; line-height: 1.55; font-weight: 400; color: var(--muted); max-width: 780px;
+    }
+
+    /* ── Benefit row ── */
+    .benefits { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 42px; max-width: 860px; }
+    .benefit {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 15px 24px 15px 20px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--border);
+      font-size: 21px; font-weight: 500; color: var(--ink);
+    }
+    .benefit svg { width: 26px; height: 26px; flex-shrink: 0; }
+
+    /* ── Footer / CTA ── */
+    .poster-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--border); padding-top: 40px;
+    }
+    .cta {
+      display: inline-flex; align-items: center; gap: 16px;
+      background: var(--blue); color: #fff; border-radius: 16px;
+      padding: 26px 40px; font-size: 30px; font-weight: 600; letter-spacing: -0.01em;
+      box-shadow: 0 16px 34px rgba(0,113,227,0.28);
+    }
+    .cta svg { width: 30px; height: 30px; }
+    .foot-right { text-align: right; }
+    .foot-url {
+      font-family: 'Familjen Grotesk', sans-serif; font-size: 34px; font-weight: 700;
+      letter-spacing: -0.02em; color: var(--ink);
+    }
+    .foot-note { font-size: 21px; color: var(--faint); font-weight: 500; margin-top: 8px; }
+
+    /* ── SUGGESTED CAPTIONS ─────────────────────────────── */
+    #captions { width: 100%; max-width: 640px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 32px; }
+    #captions h2 {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 20px;
+    }
+    .caption-block {
+      border: 1px solid var(--border); background: #fff; border-radius: 10px;
+      padding: 20px 22px; margin-bottom: 12px; cursor: pointer;
+      transition: box-shadow 0.15s; position: relative;
+    }
+    .caption-block:hover { box-shadow: 0 6px 20px rgba(60,50,30,0.08); }
+    .caption-block p { font-size: 0.85rem; color: #55524c; line-height: 1.7; }
+    .caption-copy {
+      position: absolute; top: 12px; right: 14px; font-size: 0.7rem; color: var(--faint);
+      font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0; transition: opacity 0.15s;
+    }
+    .caption-block:hover .caption-copy { opacity: 1; }
+    .caption-block.copied .caption-copy { color: var(--blue); opacity: 1; }
+
+    /* ── FULL-SIZE / PRINT EXPORT ───────────────────────── */
+    body.fullsize { background: var(--ground); padding: 0; width: 1080px; height: 1080px; overflow: hidden; }
+    body.fullsize #chrome, body.fullsize #captions { display: none; }
+    body.fullsize .poster-wrap { width: 1080px; height: 1080px; border-radius: 0; box-shadow: none; }
+    body.fullsize .poster { transform: none; }
+
+    @page { size: 1080px 1080px; margin: 0; }
+    @media print {
+      html, body { background: var(--ground); width: 1080px; height: 1080px; padding: 0; overflow: hidden; }
+      #chrome, #captions { display: none !important; }
+      .poster-wrap { width: 1080px; height: 1080px; border-radius: 0; box-shadow: none; overflow: hidden; }
+      .poster { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── PAGE CHROME ── -->
+  <div id="chrome">
+    <div class="page-header">
+      <div>
+        <h1>Welcome Poster</h1>
+        <p>Light, welcoming variant for a Facebook feed ad (1080×1080).</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" onclick="openFullSize()">Full Size (1080px)</button>
+        <button class="btn btn-primary" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+    <p class="page-hint">Preview is 50% scale. Use “Full Size” for a screenshottable 1080×1080 tab, or “Print” → Save as PDF, then export a PNG for the ad.</p>
+  </div>
+
+  <!-- ── POSTER ── -->
+  <div class="poster-wrap">
+    <div class="poster" id="poster">
+      <div class="poster-glow"></div>
+      <div class="poster-dots"></div>
+
+      <div class="poster-inner">
+
+        <!-- Header -->
+        <div class="poster-header">
+          <img src="./assets/logo.svg" alt="zeyaroo" class="poster-logo" />
+          <div class="pill"><span class="dot"></span> Free to get started</div>
+        </div>
+
+        <!-- Photo-card motif -->
+        <div class="cards">
+          <div class="pcard a rot-1"><i></i></div>
+          <div class="pcard b rot-2"><i></i></div>
+          <div class="pcard c rot-3"><i></i></div>
+        </div>
+
+        <!-- Body -->
+        <div class="poster-body">
+          <p class="eyebrow">For photographers &amp; videographers</p>
+          <h1 class="headline">Deliver your work,<br><span>beautifully.</span></h1>
+          <p class="sub">
+            Private galleries, cloud storage, and a portfolio that shows your best —
+            one calm home for your work, your clients, and everyone you want to reach.
+          </p>
+
+          <!-- Benefits -->
+          <div class="benefits">
+            <span class="benefit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0071E3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Private galleries
+            </span>
+            <span class="benefit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0071E3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Client selection
+            </span>
+            <span class="benefit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0071E3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Cloud storage
+            </span>
+            <span class="benefit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0071E3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Online portfolio
+            </span>
+            <span class="benefit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0071E3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Secure delivery
+            </span>
+          </div>
+        </div>
+
+        <!-- Footer / CTA -->
+        <div class="poster-footer">
+          <div class="cta">
+            Get started free
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+          <div class="foot-right">
+            <div class="foot-url">zeyaroo.com</div>
+            <div class="foot-note">No card needed · Set up in minutes</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SUGGESTED AD CAPTIONS ── -->
+  <div id="captions">
+    <h2>Suggested Ad Captions</h2>
+
+    <div class="caption-block" onclick="copyCaption(this)">
+      <span class="caption-copy">Copy</span>
+      <p>📸 Photographers — stop scattering your work across WeTransfer links, hard drives, and email threads. Zeyaroo puts your client galleries, cloud storage, and an online portfolio in one place. Try it → zeyaroo.com</p>
+    </div>
+
+    <div class="caption-block" onclick="copyCaption(this)">
+      <span class="caption-copy">Copy</span>
+      <p>Your clients pick their favourites, you deliver the finals, and your best work lives on your own portfolio page — with storage that keeps every shoot safe. Set up your first gallery in minutes → zeyaroo.com</p>
+    </div>
+
+    <div class="caption-block" onclick="copyCaption(this)">
+      <span class="caption-copy">Copy</span>
+      <p>A calmer home for your photography business — private galleries, cloud storage, client selection, and an online portfolio, built for photographers &amp; videographers. No card needed. Get started → zeyaroo.com</p>
+    </div>
+  </div>
+
+  <script>
+    if (new URLSearchParams(location.search).get('view') === 'full') {
+      document.body.classList.add('fullsize');
+    }
+    function openFullSize() {
+      window.open(location.pathname + '?view=full', '_blank', 'width=1080,height=1080,menubar=no,toolbar=no,location=no,status=no');
+    }
+    function copyCaption(el) {
+      const text = el.querySelector('p').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        el.classList.add('copied');
+        el.querySelector('.caption-copy').textContent = 'Copied!';
+        setTimeout(() => {
+          el.classList.remove('copied');
+          el.querySelector('.caption-copy').textContent = 'Copy';
+        }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
