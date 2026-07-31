@@ -273,6 +273,53 @@
 
     .hero-note a { color: var(--blue); text-decoration: none; }
 
+    /* ── HERO PRODUCT SHOT ── */
+    .hero-shot-wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 1rem auto 0;
+      padding: 0 1.5rem;
+    }
+
+    .browser-frame {
+      background: var(--bg);
+      border: 1px solid var(--hair);
+      border-radius: 14px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.16), 0 4px 14px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+
+    .browser-chrome {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.7rem 0.9rem;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .browser-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .browser-chrome .url-pill {
+      margin: 0 auto;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--hair);
+      border-radius: 980px;
+      padding: 0.2rem 1.5rem;
+    }
+
+    .browser-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
     /* ── STATS BAR ── */
     .logo-bar {
       padding: 2.5rem 3rem;
@@ -423,6 +470,73 @@
       font-size: 0.85rem;
       color: var(--muted);
       font-style: normal;
+    }
+
+    /* ── SHOWCASE (alternating image/text) ── */
+    .showcase { background: var(--bg); }
+
+    .showcase-intro {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 4.5rem;
+    }
+
+    .showcase-intro .section-body { margin: 0 auto; text-align: center; }
+
+    .showcase-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5rem;
+      align-items: center;
+      margin-bottom: 7rem;
+    }
+
+    .showcase-row:last-child { margin-bottom: 0; }
+
+    .showcase-row.reverse .showcase-visual { order: 2; }
+    .showcase-row.reverse .showcase-text { order: 1; }
+
+    .showcase-visual img {
+      display: block;
+      width: 100%;
+      border-radius: var(--radius);
+      border: 1px solid var(--hair);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.10);
+    }
+
+    .showcase-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--blue);
+      background: rgba(0,113,227,0.10);
+      padding: 0.3rem 0.85rem;
+      border-radius: 980px;
+      margin-bottom: 1.1rem;
+    }
+
+    .showcase-text h3 {
+      font-family: var(--fg);
+      font-size: clamp(1.5rem, 2.4vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+
+    .showcase-text p {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 42ch;
+    }
+
+    @media (max-width: 900px) {
+      .showcase-row,
+      .showcase-row.reverse { grid-template-columns: 1fr; gap: 2rem; margin-bottom: 3.5rem; }
+      .showcase-row.reverse .showcase-visual,
+      .showcase-row.reverse .showcase-text { order: initial; }
     }
 
     /* ── FEATURES ── */
@@ -614,6 +728,91 @@
 
     .btn-block:hover { background: var(--blue-dk); }
 
+    .btn-block-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-block-outline:hover { background: var(--bg-alt); }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+      align-items: stretch;
+    }
+
+    .pricing-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      border: 1px solid var(--hair);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--blue);
+      box-shadow: 0 16px 36px rgba(0,113,227,0.14);
+    }
+
+    .pricing-card .showcase-tag {
+      align-self: flex-start;
+    }
+
+    .pricing-name {
+      font-family: var(--fg);
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-top: 0.25rem;
+    }
+
+    .pricing-price {
+      font-family: var(--fg);
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-top: 0.75rem;
+    }
+
+    .pricing-price-period {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1.5rem 0 2rem;
+      flex: 1;
+    }
+
+    .pricing-features li {
+      display: flex;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .pricing-features li .check {
+      color: var(--blue);
+      flex-shrink: 0;
+      font-weight: 700;
+      margin-top: 0.05rem;
+    }
+
     /* ── CTA FINAL ── */
     .cta-final {
       text-align: center;
@@ -753,6 +952,8 @@
       .beta-grid,
       .steps { grid-template-columns: 1fr; gap: 2.5rem; }
 
+      .pricing-grid { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+
       .features-grid { grid-template-columns: 1fr 1fr; }
 
       .steps::before { display: none; }
@@ -784,6 +985,7 @@
       <img src="./assets/logo.svg" alt="Zeyaroo" />
     </a>
     <ul class="nav-links">
+      <li><a href="#showcase">See it in action</a></li>
       <li><a href="#features">Features</a></li>
       <li><a href="#how">How it works</a></li>
       <li><a href="#access">Get started</a></li>
@@ -797,6 +999,7 @@
   </nav>
 
   <div class="nav-mobile" id="navMobile">
+    <a href="#showcase" onclick="toggleMenu()">See it in action</a>
     <a href="#features" onclick="toggleMenu()">Features</a>
     <a href="#how" onclick="toggleMenu()">How it works</a>
     <a href="#access" onclick="toggleMenu()">Get started</a>
@@ -815,7 +1018,19 @@
     </p>
 
     <a href="https://app.zeyaroo.com/register" class="btn-block" style="display:inline-block;width:auto;padding:0.9rem 2.2rem">Create your account</a>
-    <p class="hero-note" style="margin-top:1.1rem">Free to get started. No credit card needed. Approval required.</p>
+    <p class="hero-note" style="margin-top:1.1rem">Free to get started. No credit card, no monthly fee.</p>
+
+    <div class="hero-shot-wrap reveal">
+      <div class="browser-frame">
+        <div class="browser-chrome">
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+          <span class="url-pill">app.zeyaroo.com/dashboard</span>
+        </div>
+        <img src="./assets/screenshots/dashboard.webp" alt="Zeyaroo creator dashboard showing active projects, escrow balance, and upcoming milestones" loading="eager" />
+      </div>
+    </div>
   </section>
 
   <!-- STATS BAR -->
@@ -838,8 +1053,8 @@
     </div>
     <div class="logo-bar-divider"></div>
     <div class="logo-bar-stat">
-      <strong>Private</strong>
-      <span>Invite only</span>
+      <strong>$0</strong>
+      <span>Monthly fee</span>
     </div>
   </div>
 
@@ -867,6 +1082,77 @@
             </blockquote>
             <cite>- Professional Photographer</cite>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE -->
+  <section id="showcase" class="showcase">
+    <div class="container">
+      <div class="showcase-intro reveal">
+        <div class="section-label">See it in action</div>
+        <h2 class="section-title">A real workflow,<br /><em>not a spreadsheet.</em></h2>
+        <p class="section-body">Every screen below is the actual product - no mockups.</p>
+      </div>
+
+      <div class="showcase-row reveal">
+        <div class="showcase-visual">
+          <img src="./assets/screenshots/proposal.webp" alt="A structured Zeyaroo proposal showing three milestones - Booking Deposit, Wedding Day Coverage, and Final Edited Gallery - with total investment of $3,000" loading="lazy" />
+        </div>
+        <div class="showcase-text">
+          <span class="showcase-tag">Proposals &amp; Escrow</span>
+          <h3>Every milestone, priced and agreed before you shoot a frame.</h3>
+          <p>
+            Break a job into milestones with clear deliverables and amounts.
+            Clients fund each one into escrow before work begins, so the
+            question of "will I get paid" never comes up again.
+          </p>
+        </div>
+      </div>
+
+      <div class="showcase-row reverse reveal">
+        <div class="showcase-visual">
+          <img src="./assets/screenshots/media-gallery.webp" alt="Zeyaroo project workspace showing an uploaded photo grid with albums for Wedding Day Coverage and Final Edited Gallery" loading="lazy" />
+        </div>
+        <div class="showcase-text">
+          <span class="showcase-tag">Project Workspace</span>
+          <h3>Upload, cull, and organize - one home per client.</h3>
+          <p>
+            Every project gets its own workspace: media grid, albums tied to
+            milestones, culling tools, and a brief - so nothing lives in a
+            scattered mess of folders and email attachments.
+          </p>
+        </div>
+      </div>
+
+      <div class="showcase-row reveal">
+        <div class="showcase-visual">
+          <img src="./assets/screenshots/client-gallery.webp" alt="A password-protected client gallery page with a full-bleed cover photo and photo grid" loading="lazy" />
+        </div>
+        <div class="showcase-text">
+          <span class="showcase-tag">Client Delivery</span>
+          <h3>A gallery experience clients actually remember.</h3>
+          <p>
+            Password-protected, on-brand delivery pages with a proper hero
+            shot and grid - not a raw folder of files. Full-resolution
+            downloads unlock the moment the milestone is released.
+          </p>
+        </div>
+      </div>
+
+      <div class="showcase-row reverse reveal">
+        <div class="showcase-visual">
+          <img src="./assets/screenshots/creator-profile.webp" alt="Public Zeyaroo creator profile page for a wedding photographer with bio, service categories, and portfolio grid" loading="lazy" />
+        </div>
+        <div class="showcase-text">
+          <span class="showcase-tag">Public Profile</span>
+          <h3>A professional page that's actually yours.</h3>
+          <p>
+            Bio, service categories, social links, and a portfolio pulled
+            straight from your work - a public presence that sends new
+            leads straight into a structured inquiry, not a DM.
+          </p>
         </div>
       </div>
     </div>
@@ -982,33 +1268,57 @@
   <!-- ACCESS -->
   <section id="access" class="beta">
     <div class="container">
-      <div class="section-label reveal">Get started</div>
-      <div class="beta-grid">
-        <div class="reveal">
-          <h2 class="section-title">Run your studio<br /><em>like a business.</em></h2>
-          <div class="rule"></div>
-          <p class="section-body">
-            Zeyaroo is built for professional photographers and videographers.
-            Early members get founding benefits - and a direct line to the product team.
-          </p>
-          <ul class="offer-list">
-            <li><span class="check">✓</span> Free to get started, no card required</li>
-            <li><span class="check">✓</span> Founding rate locked in for early members</li>
-            <li><span class="check">✓</span> Direct feedback channel to the team</li>
-            <li><span class="check">✓</span> Priority onboarding and support</li>
-            <li><span class="check">✓</span> Early access to every new feature</li>
+      <div class="features-header reveal">
+        <div class="section-label">Pricing</div>
+        <h2 class="section-title">Start free.<br /><em>Scale when you're ready.</em></h2>
+        <p class="section-body">
+          Zeyaroo is built for professional photographers and videographers.
+          No trials, no surprises - run your business for free, and upgrade
+          only when you need more room to grow.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card reveal">
+          <div class="pricing-name">Starter</div>
+          <div class="pricing-price">Free</div>
+          <div class="pricing-price-period">No monthly fee</div>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> 5GB storage</li>
+            <li><span class="check">✓</span> 2 active projects</li>
+            <li><span class="check">✓</span> Structured proposals &amp; milestone escrow</li>
+            <li><span class="check">✓</span> Protected, watermarked media delivery</li>
+            <li><span class="check">✓</span> Public creator profile</li>
           </ul>
+          <a href="https://app.zeyaroo.com/register" class="btn-block btn-block-outline">Create your account</a>
         </div>
-        <div class="offer-card reveal">
-          <div class="offer-price">Free</div>
-          <div class="offer-price-label">To get started · No credit card needed</div>
-          <p>
-            We're onboarding photographers and videographers who
-            want to run their business with clarity, protection, and professionalism.
-          </p>
-          <a href="https://app.zeyaroo.com/register" class="btn-block">
-            Create your account
-          </a>
+
+        <div class="pricing-card featured reveal">
+          <span class="showcase-tag">Most popular</span>
+          <div class="pricing-name">Pro</div>
+          <div class="pricing-price">LKR 3,499</div>
+          <div class="pricing-price-period">per month</div>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> Everything in Starter</li>
+            <li><span class="check">✓</span> 500GB storage</li>
+            <li><span class="check">✓</span> Unlimited projects</li>
+            <li><span class="check">✓</span> Custom profile link</li>
+            <li><span class="check">✓</span> Early access to new features</li>
+          </ul>
+          <a href="https://app.zeyaroo.com/register" class="btn-block">Get started</a>
+        </div>
+
+        <div class="pricing-card reveal">
+          <div class="pricing-name">Custom</div>
+          <div class="pricing-price">Let's talk</div>
+          <div class="pricing-price-period">Tailored to your studio</div>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> Custom storage &amp; limits</li>
+            <li><span class="check">✓</span> Volume-based pricing</li>
+            <li><span class="check">✓</span> Dedicated onboarding</li>
+            <li><span class="check">✓</span> Priority support</li>
+          </ul>
+          <a href="mailto:hello@zeyaroo.com" class="btn-block btn-block-outline">Talk to us</a>
         </div>
       </div>
     </div>
@@ -1025,10 +1335,10 @@
       </p>
       <a href="https://app.zeyaroo.com/register" class="btn-block" style="display:inline-block;width:auto;padding:0.9rem 2.2rem">Create your account</a>
       <p class="cta-note" style="margin-top:1.1rem">
-        Free to get started. Accounts require approval.
+        Free to get started. No credit card, no monthly fee.
       </p>
       <p class="cta-note" style="margin-top:0.4rem;font-size:0.72rem;opacity:0.55">
-        Zeyaroo is in early access — some features are still being refined.
+        Zeyaroo is in early access - some features are still being refined.
       </p>
     </div>
   </section>
